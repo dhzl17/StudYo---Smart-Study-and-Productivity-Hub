@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>StudYo Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+<style>
+/* ============================
+   BASE & ANIMATIONS
+============================ */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", sans-serif; }
+html,body { height: 100%; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+/* ============================
+   LAYOUT
+============================ */
+body {
+  display: flex;
+  background: #f5f8f4;
+  color: #2e4031;
+  overflow-x: hidden;
+}
+
+/* ============================
+   SIDEBAR
+============================ */
+.sidebar {
+    width: 250px;
+    background: #f1f4ec;
+    padding: 25px;
+    height: 100vh;
+    border-right: 1px solid #d3d9d0;
+    transition: 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e4031;
+    margin-bottom: 30px;
+}
+
+.logo img { height: 36px; width: auto; }
+
+.menu-title {
+    margin: 20px 0 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #647462;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 15px;
+    color: #2e4031;
+    text-decoration: none;
+}
+
+.menu-item:hover,
+.menu-item.active { 
+    background: #dce7d8;
+    transform: translateX(4px);
+}
+
+/* ============================
+   MAIN
+============================ */
+.main {
+  flex: 1;
+  padding: 34px;
+  min-height: 100vh;
+  animation: fadeUp .5s ease both;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+/* ============================
+   SETTINGS CARD
+============================ */
+.settings-box {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 14px;
+  width: min(880px, 92%);
+  margin: 16px auto 40px;
+  border: 1px solid #e6efe1;
+  box-shadow: 0 8px 24px rgba(31, 46, 32, 0.06);
+  animation: fadeUp .6s ease both;
+}
+
+.settings-box h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  text-align: center;
+}
+
+.label { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.input-box { margin-bottom: 18px; }
+.input-box input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d6e0d2;
+  font-size: 15px;
+}
+.input-box input:focus {
+  border-color: #8fb598;
+  box-shadow: 0 6px 18px rgba(98, 146, 109, 0.08);
+}
+
+/* Buttons */
+.save-btn,
+.apply-btn {
+  display: inline-block;
+  background: #a5bf99;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .18s, background .18s;
+}
+.save-btn:hover,
+.apply-btn:hover { background: #2f4a32; transform: translateY(-2px); }
+
+.save-btn { width: 100%; margin-top: 6px; }
+
+.theme-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.theme-option {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  background: #f3f7f1;
+  border: 1px solid #e6efe1;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+
+.theme-option:hover { background: #eaf2e6; transform: translateY(-2px); }
+
+.signout-box {
+  text-align: center;
+  margin-top: 24px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f6f8f4;
+  border: 1px solid #e6efe1;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+.signout-box:hover { background: #eef4e9; transform: translateY(-2px); }
+
+.success-message {
+  background: #e4f0e2;
+  color: #385c3c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-top: 15px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.success-message.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+</style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+        <div class="logo">
+            <img src="Frame_name.png" alt="logo">
+        </div>
+
+    <div class="menu-title">Home</div>
+        <a href="dashboard.html" class="menu-item nav-link"><i class="ri-dashboard-line"></i> Dashboard</a>
+        <a href="timer.html" class="menu-item nav-link"><i class="ri-timer-line"></i> Study Timer</a>
+        <a href="analytics.html" class="menu-item nav-link"><i class="ri-bar-chart-line"></i> Analytics</a>
+        <a href="taskmanager.html" class="menu-item nav-link"><i class="ri-task-line"></i> To-Do List</a>
+        <div class="menu-item active" onclick="location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</div>
+
+    <div class="menu-title">Team</div>
+    <div class="menu-item" onclick="location.href='team.html'"><i class="ri-team-line"></i> Members</div>
+    <div class="menu-item" onclick="location.href='aboutwebsite.html'"><i class="ri-information-line"></i> About this website</div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <h1>Settings</h1>
+
+    <section class="settings-box">
+      <h2>Profile</h2>
+
+      <div class="input-box">
+        <div class="label">Nickname</div>
+        <input id="nickname-input" type="text" placeholder="Your nickname">
+      </div>
+
+      <button class="save-btn" id="save-profile">Save Profile</button>
+      <div id="success-message"></div>
+
+      <hr style="border:none;border-top:1px solid #eef5ea;margin:18px 0;">
+
+     <!-- <div class="label">Theme</div>
+      <div class="theme-row">
+        <label class="theme-option">
+          <input type="radio" name="theme" value="light" checked>
+          <span>Light Mode</span>
+        </label>
+
+        <label class="theme-option">
+          <input type="radio" name="theme" value="dark">
+          <span>Dark Mode</span>
+        </label>
+
+        <button class="apply-btn" id="apply-theme">Apply Theme</button>
+      </div> -->
+
+      <div class="signout-box" id="signout">Sign Out 
+        <i class="ri-logout-box-r-line" style="margin-left:8px;"></i>
+      </div>
+    </section>
+  </main>
+
+<script>
+// --- Fetch user data on page load ---
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('api.php?action=get_dashboard_stats', { credentials: 'include' })
+        .then(response => response.json())
+        .then(apiResponse => {
+            if (apiResponse.success && apiResponse.data.username) {
+                document.getElementById("nickname-input").value = apiResponse.data.username;
+            }
+        })
+        .catch(error => console.error('Error fetching user data:', error));
+});
+
+
+// --- Save Profile via API ---
+document.getElementById("save-profile").addEventListener("click", () => {
+    const nickname = document.getElementById("nickname-input").value.trim();
+    if (!nickname) {
+        alert("Nickname cannot be empty.");
+        return;
+    }
+
+    fetch('api.php?action=update_username', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: nickname }),
+        credentials: 'include'
+    })
+    .then(response => response.json())
+    .then(data => {
+        const successMessage = document.getElementById('success-message');
+        if (data.success) {
+            successMessage.textContent = "Profile saved successfully!";
+            successMessage.classList.add('visible');
+            setTimeout(() => {
+                successMessage.classList.remove('visible');
+            }, 3000); // Hide after 3 seconds
+        } else {
+            // You could implement a similar GUI for errors here
+            alert("Error: " + (data.message || 'Could not save profile.'));
+        }
+    })
+    .catch(error => {
+        console.error('Error saving profile:', error);
+        alert('An unexpected error occurred.');
+    });
+});
+
+
+/* === Sign Out === */
+document.getElementById("signout").addEventListener("click", () => {
+    localStorage.clear();
+    // We should also clear the session on the server side
+    // For now, just redirecting.
+    alert("You have been signed out.");
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

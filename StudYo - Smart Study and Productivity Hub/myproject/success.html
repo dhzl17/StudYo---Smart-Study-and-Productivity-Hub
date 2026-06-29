@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Success</title>
+
+<style>
+    body {
+        background: #f8faf7;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Inter", sans-serif;
+    }
+.logo {
+     position: absolute;
+     top: 20px;
+     left: 20px;
+     display: flex;
+     align-items: center;
+}
+.logo img {
+     height: 60px; 
+     width: auto;
+}
+    .modal {
+        width: 420px;
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid #d4e3cf;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    }
+
+    .circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 3px solid #b7d6b7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 20px;
+        font-size: 35px;
+        color: #4f7a4f;
+    }
+
+    h2 {
+        margin: 0;
+        font-size: 26px;
+        color: #2b3b2b;
+    }
+
+    p {
+        font-size: 14px;
+        color: #475547;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 10px 25px;
+        background: #2f4f2f;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+<div class="logo">
+    <img src="/myproject/Frame_name.png" alt="StudYo Logo">    </div>
+
+<div class="modal">
+    <div class="circle">✔</div>
+    <h2>Done</h2>
+    <p>You have registered with study planner, Thanks!</p>
+
+    <button onclick="window.location.href='login.html'">OK</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudYo Log In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+<style>
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background: #f5f8f4;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+}
+.logo img {
+    height: 60px; 
+    width: auto;
+}
+
+.login-box {
+    width: 400px;
+    background: white;
+    padding: 35px 40px;
+    border-radius: 16px;
+    border: 1px solid #d7e2d3;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #1a2b1a;
+}
+.subtitle {
+    font-size: 14px;
+    color: gray;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+    position: relative;
+}
+label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2d402d;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #cfd8cb;
+    background: #f4f7f3;
+    margin-top: 4px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 55%;
+    transform: translateY(-10%);
+    cursor: pointer;
+    font-size: 14px;
+    color: #5d6e5d;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2f4f2f;
+    color: white;
+    font-size: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.signup-link {
+    margin-top: 15px;
+    font-size: 13px;
+}
+.signup-link a {
+    color: #235b23;
+    text-decoration: none;
+}
+
+.error-message {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: auto;
+    max-width: 100%;
+    padding: 8px 12px;
+    margin-top: 8px;
+    background-color: #ffeaea;
+    border: 1px solid #f99090;
+    border-radius: 6px;
+    color: #cc0000;
+    font-size: 13px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 10;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s linear;
+}
+.error-message.visible {
+    visibility: visible;
+    opacity: 1;
+}
+.error-icon {
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+    <div class="logo">
+        <img src="Frame_name.png" alt="StudYo Logo">
+    </div>
+    
+    <div class="login-box">
+        <h1>Log In</h1>
+        <p class="subtitle">Welcome back! Pick up where you left off.</p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Email</label>
+                <input id="email" type="email" placeholder="yourname@gmail.com" required>
+                <div id="loginError" class="error-message">
+                    <i class="fas fa-exclamation-triangle error-icon"></i> Invalid email or password.
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input id="password" type="password" placeholder="•••••••" required>
+                <span class="toggle-password" onclick="togglePassword('password')">
+                    <i id="toggleIcon-password" class="fas fa-eye-slash"></i>
+                </span>
+            </div>
+            
+            <button type="submit">Log In</button>
+        </form>
+        
+        <p class="signup-link">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+        </p>
+    </div>
+    
+    <script>
+function hideAllErrors() {
+    document.getElementById("loginError")?.classList.remove('visible');
+}
+
+function showError(id, message) {
+    hideAllErrors();
+    const el = document.getElementById(id);
+    if (el) {
+        el.innerHTML = `<i class="fas fa-exclamation-triangle error-icon"></i> ${message}`;
+        el.classList.add('visible');
+    }
+}
+
+function togglePassword(id) {
+    const field = document.getElementById(id);
+    const icon = document.getElementById(`toggleIcon-${id}`);
+    if (field.type === "password") {
+        field.type = "text";
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    } else {
+        field.type = "password";
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    }
+}
+
+document.getElementById('loginForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    hideAllErrors();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // --- API Call ---
+    const loginData = { email, password };
+
+    fetch('api.php?action=login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(loginData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Redirect to dashboard on successful login
+            window.location.href = 'dashboard.html';
+        } else {
+            // Show server-side error, e.g., "Invalid email or password"
+            showError('loginError', data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Login Error:', error);
+        showError('loginError', 'An unexpected error occurred. Please try again.');
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudYo Study Timer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+<style>
+/* ============================
+   GLOBAL STYLES
+============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", "Inter", sans-serif;
+}
+body {
+    background: #f5f8f4;
+    display: flex;
+    min-height: 100vh;
+    color: #2e4031;
+}
+/* PARA SA ANIMATIONS */
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+/* ============================
+    SIDEBAR 
+============================ */
+.sidebar {
+    width: 250px;
+    background: #f1f4ec;
+    padding: 25px;
+    height: 100vh;
+    border-right: 1px solid #d3d9d0;
+    transition: 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e4031;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    height: 36px;
+    width: auto;
+    margin: 0;
+}
+
+.menu-title {
+    margin: 20px 0 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #647462;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 15px;
+    color: #2e4031;
+    text-decoration: none; 
+}
+
+.menu-item:hover,
+.menu-item.active { 
+    background: #dce7d8;
+    transform: translateX(4px);
+}
+
+/* ============================
+   MAIN CONTENT
+============================ */
+.main {
+    flex: 1;
+    padding: 30px;
+    animation: fadeUp 0.5s ease forwards;
+}
+.topbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #406648;
+    font-size: 20px;
+}
+h1 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #2e4031;
+    font-weight: 600;
+}
+.timer-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+}
+/* ============================
+   TIMER BOX
+============================ */
+.timer-box {
+    background: #a5bf99;
+    padding: 28px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.mode-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+.mode-buttons div {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+.mode-buttons div:hover {
+    background: rgba(255,255,255,0.2);
+}
+.active-mode {
+    background: rgba(255,255,255,0.2);
+}
+.timer-display {
+    font-size: 90px;
+    margin: 20px 0;
+    font-weight: 700;
+}
+.start-btn {
+    padding: 15px 60px;
+    border-radius: 12px;
+    background: #dce7d8;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #2e4031;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+.start-btn:hover {
+    background: #f0f5ef;
+}
+/* ============================
+   LOG BOX
+============================ */
+.log-box {
+    margin-top: 25px;
+    background: white;
+    padding: 25px 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #d3d9d0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.log-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.log-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2e4031;
+    margin-bottom: 10px;
+}
+.log-box a.log-button-link { 
+     background: #6b8d66;
+     color: white;
+     border: none;
+     width: 170px; 
+    padding: 10px 0; 
+    text-align: center; 
+     border-radius: 10px;
+     cursor: pointer;
+     transition: 0.25s ease;
+     font-weight: 600;
+    text-decoration: none; 
+    display: inline-block; 
+}
+
+.log-box a.log-button-link:hover {
+     background: #5f7c59;
+}
+.log-box img {
+    width: 250px;
+    height: auto;
+}
+/* ============================
+   TASK PANEL
+============================ */
+.task-panel {
+    background: #f1f4ec;
+    padding: 25px;
+    border-radius: 15px;
+    color: #2e4031;
+    height: fit-content;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border: 1px solid #d3d9d0;
+}
+.task-panel h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #c8d3c5;
+    font-size: 15px;
+    font-weight: 500;
+}
+.task-item.completed {
+    text-decoration: line-through;
+    color: #647462;
+    background: #e9ece6;
+}
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+.task-actions i {
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+}
+.task-actions .ri-checkbox-circle-line {
+    color: #6b8d66;
+}
+.task-actions .ri-delete-bin-line {
+    color: #c86464;
+}
+.task-actions .ri-checkbox-circle-line:hover {
+    transform: scale(1.1);
+}
+.task-actions .ri-delete-bin-line:hover {
+    color: #ff0000;
+}
+.add-task-btn {
+    width: 100%;
+    background: #dce7d8;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2e4031;
+}
+.add-task-btn:hover {
+    background: #c8d3c5;
+}
+/* ============================
+   TASK MODAL STYLES
+============================ */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.3s;
+}
+.modal-backdrop.visible {
+    visibility: visible;
+    opacity: 1;
+}
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.modal-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2e4031;
+}
+#new-task-input {
+    padding: 12px;
+    border: 1px solid #d3d9d0;
+    border-radius: 8px;
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+}
+#new-task-input:focus {
+    border-color: #6b8d66;
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+.modal-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    border: none;
+    transition: 0.2s;
+}
+.cancel-btn {
+    background: #f1f4ec;
+    color: #2e4031;
+}
+.cancel-btn:hover {
+    background: #dce7d8;
+}
+.primary-btn {
+    background: #6b8d66;
+    color: white;
+}
+.primary-btn:hover {
+    background: #5f7c59;
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+        <div class="logo">
+            <img src="Frame_name.png" alt="logo">
+        </div>
+    <div class="menu-title">Home</div>
+        <a href="dashboard.html" class="menu-item nav-link"><i class="ri-dashboard-line"></i> Dashboard</a>
+        <a href="timer.html" class="menu-item nav-link active"><i class="ri-timer-line"></i> Study Timer</a>
+        <a href="analytics.html" class="menu-item nav-link"><i class="ri-bar-chart-line"></i> Analytics</a>
+        <a href="taskmanager.html" class="menu-item nav-link"><i class="ri-task-line"></i> To-Do List</a>
+        <div class="menu-item" onclick="location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</div>
+    <div class="menu-title">Team</div>
+     <div class="menu-item" onclick="location.href='team.html'"><i class="ri-team-line"></i> Members</div>
+     <div class="menu-item" onclick="location.href='aboutwebsite.html'"><i class="ri-information-line"></i> About this website</div>
+</div>
+<div class="main">
+    <div class="topbar">
+        <i class="ri-settings-3-line"></i>
+        <i class="ri-notification-line"></i>
+        <i class="ri-user-3-line"></i>
+    </div>
+    <h1>Study Timer</h1>
+    <div class="timer-layout">
+        <div>
+            <div class="timer-box">
+                <div class="mode-buttons">
+                    <div id="pomodoro-mode" class="active-mode">Pomodoro</div>
+                    <div id="short-break-mode">Short Break</div>
+                    <div id="long-break-mode">Long Break</div>
+                </div>
+                <div class="timer-display" id="timer-display">25:00</div>
+                <button class="start-btn" id="start-btn">START</button>
+            </div>
+            <div class="log-box">
+                <div class="log-info">
+                    <h3>You got this! Keep going!✨</h3>
+                    <a href="analytics.html" class="log-button-link">See Progress</a>
+                </div>
+                <img src="Image2.png" alt="Dino Focus">
+            </div>
+        </div>
+        <div class="task-panel">
+            <h3>Tasks</h3>
+            <div class="task-list" id="task-list"></div>
+            <button class="add-task-btn" id="add-task-btn"><i class="ri-add-line"></i> Add Task</button>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop" id="task-modal-backdrop">
+    <div class="modal-content">
+        <h4>Enter new task:</h4>
+        <input type="text" id="new-task-input" placeholder="e.g., Study Thermodynamics, Review Chapter 3 notes">
+        <div class="modal-actions">
+            <button class="modal-btn cancel-btn" id="cancel-task-btn">Cancel</button>
+            <button class="modal-btn primary-btn" id="add-task-submit-btn">OK</button>
+        </div>
+    </div>
+</div>
+<script>
+// --- Load tasks on page load ---
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('api.php?action=get_tasks', { credentials: 'include' })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.tasks) {
+                data.tasks.forEach(task => {
+                    const taskElement = createTaskElement(task.title, task.task_id, task.is_done);
+                    taskList.appendChild(taskElement);
+                });
+            }
+        })
+        .catch(error => console.error('Error loading tasks:', error));
+});
+
+// ===================================
+//    POMODORO TIMER LOGIC
+// ===================================
+const timerDisplay = document.getElementById('timer-display');
+const startBtn = document.getElementById('start-btn');
+const modeButtons = document.querySelectorAll('.mode-buttons div');
+const pomodoroModeBtn = document.getElementById('pomodoro-mode');
+const shortBreakModeBtn = document.getElementById('short-break-mode');
+const longBreakModeBtn = document.getElementById('long-break-mode');
+let totalSeconds;
+let timerInterval;
+let isRunning = false;
+const initialTimes = { pomodoro: 25*60, shortBreak: 5*60, longBreak: 15*60 };
+let currentMode = 'pomodoro';
+function updateDisplay() {
+    const minutes = Math.floor(totalSeconds/60);
+    const seconds = totalSeconds%60;
+    timerDisplay.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+}
+function setTimer(mode) {
+    currentMode = mode;
+    totalSeconds = initialTimes[mode];
+    updateDisplay();
+    modeButtons.forEach(btn => btn.classList.remove('active-mode'));
+    if(mode==='pomodoro') pomodoroModeBtn.classList.add('active-mode');
+    if(mode==='shortBreak') shortBreakModeBtn.classList.add('active-mode');
+    if(mode==='longBreak') longBreakModeBtn.classList.add('active-mode');
+    stopTimer();
+    startBtn.textContent='START';
+}
+function logStudySession(minutes) {
+    fetch('api.php?action=log_session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ minutes: minutes, category: 'General' }) // Category is hardcoded for now
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert(`${currentMode} finished!`);
+        } else {
+            alert('Error saving session: ' + (data.message || 'Unknown error'));
+        }
+    })
+    .catch(error => console.error('Error logging session:', error));
+}
+
+function startTimer() {
+    if(isRunning) return;
+    isRunning = true;
+    startBtn.textContent='PAUSE';
+    timerInterval = setInterval(() => {
+        totalSeconds--;
+        if(totalSeconds<0) {
+            stopTimer();
+            if (currentMode === 'pomodoro') {
+                logStudySession(initialTimes.pomodoro / 60);
+            } else {
+                alert(`${currentMode} finished!`);
+            }
+            
+            // Automatically switch to the next mode
+            if(currentMode==='pomodoro') setTimer('shortBreak');
+            else setTimer('pomodoro');
+            return;
+        }
+        updateDisplay();
+    },1000);
+}
+function stopTimer() {
+    clearInterval(timerInterval);
+    isRunning=false;
+    startBtn.textContent='RESUME';
+}
+pomodoroModeBtn.addEventListener('click',()=>setTimer('pomodoro'));
+shortBreakModeBtn.addEventListener('click',()=>setTimer('shortBreak'));
+longBreakModeBtn.addEventListener('click',()=>setTimer('longBreak'));
+startBtn.addEventListener('click',()=>{ if(isRunning) stopTimer(); else startTimer(); });
+setTimer(currentMode);
+
+// ===================================
+//    TASK MANAGEMENT LOGIC
+// ===================================
+const addTaskBtn=document.getElementById('add-task-btn');
+const taskList=document.getElementById('task-list');
+const modalBackdrop=document.getElementById('task-modal-backdrop');
+const newTaskInput=document.getElementById('new-task-input');
+const cancelTaskBtn=document.getElementById('cancel-task-btn');
+const addTaskSubmitBtn=document.getElementById('add-task-submit-btn');
+function createTaskElement(taskText, taskId, isDone) {
+    const taskItem = document.createElement('div');
+    taskItem.classList.add('task-item');
+    taskItem.dataset.taskId = taskId;
+
+    taskItem.innerHTML = `
+        <span>${taskText}</span>
+        <div class="task-actions">
+            <i class="ri-checkbox-circle-line complete-task" title="Complete Task"></i>
+            <i class="ri-delete-bin-line delete-task" title="Delete Task"></i>
+        </div>`;
+
+    if (isDone) {
+        taskItem.classList.add('completed');
+    }
+
+    // "Done" button listener
+    taskItem.querySelector('.complete-task').addEventListener('click', () => {
+        const newIsDone = !taskItem.classList.contains('completed');
+        fetch('api.php?action=update_task_status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ task_id: taskId, is_done: newIsDone }),
+            credentials: 'include'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                taskItem.classList.toggle('completed');
+            } else {
+                alert('Error updating task status.');
+            }
+        });
+    });
+
+    // "Delete" button listener
+    taskItem.querySelector('.delete-task').addEventListener('click', () => {
+        if (!confirm('Are you sure you want to delete this task?')) {
+            return;
+        }
+        fetch('api.php?action=delete_task', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ task_id: taskId }),
+            credentials: 'include'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                taskItem.remove();
+            } else {
+                alert('Error deleting task.');
+            }
+        });
+    });
+
+    return taskItem;
+}
+function showModal() { modalBackdrop.classList.add('visible'); newTaskInput.focus(); }
+function hideModal() { modalBackdrop.classList.remove('visible'); newTaskInput.value=''; }
+function handleAddTask() {
+    const taskText = newTaskInput.value.trim();
+    if (taskText === '') {
+        alert('Please enter a task name.');
+        newTaskInput.focus();
+        return;
+    }
+    
+    fetch('api.php?action=create_task', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: taskText }),
+        credentials: 'include'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            const taskElement = createTaskElement(taskText, data.task_id, false);
+            taskList.appendChild(taskElement);
+            hideModal();
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error creating task:', error);
+        alert('An unexpected error occurred.');
+    });
+}
+addTaskBtn.addEventListener('click',showModal);
+cancelTaskBtn.addEventListener('click',hideModal);
+addTaskSubmitBtn.addEventListener('click',handleAddTask);
+newTaskInput.addEventListener('keypress',(e)=>{ if(e.key==='Enter') handleAddTask(); });
+</script>
+</body>
+</html>

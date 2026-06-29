@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>StudYo Team</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            display: flex;
+            background-color: #F6F7F3;
+            color: #1A2A36;
+            min-height: 100vh;
+        }
+        /* PARA SA ANIMATIONS */
+@keyframes fadeUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+.sidebar {
+    width: 250px;
+    background: #f1f4ec;
+    padding: 25px;
+    height: 100vh;
+    border-right: 1px solid #d3d9d0;
+    transition: 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e4031;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    height: 36px;
+    width: auto;
+    margin: 0;
+}
+
+.menu-title {
+    margin: 20px 0 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #647462;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 15px;
+    color: #2e4031;
+    text-decoration: none; 
+}
+
+.menu-item:hover,
+.menu-item.active { 
+    background: #dce7d8;
+    transform: translateX(4px);
+}
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            animation: fadeUp 0.5s ease forwards;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #2f4a32;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 100%; 
+            text-align: left; 
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            max-width: 800px; 
+            width: 100%;
+            perspective: 1400px;
+            user-select: none;
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            padding: 20px; 
+            margin-top: 0; 
+        }
+
+        .carousel {
+            position: relative;
+            height: 480px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible; 
+            touch-action: pan-y;
+        }
+
+        .slide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            transform-origin: center center;
+            transition: transform 600ms cubic-bezier(.25,.9,.25,1), opacity 300ms;
+            will-change: transform, opacity;
+            cursor: grab;
+            width: 450px;
+            max-width: 90%; 
+        }
+
+        .slide:active { cursor: grabbing; }
+        .member-card {
+            background-color: #FFFFFF; 
+            padding: 30px; 
+            height: 400px; 
+            border-radius: 25px; 
+            text-align: center;
+            color: #1A2A36; 
+            width: 100%;
+            border: 1px solid #DCE3DA; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; 
+        }
+
+        .member-card img {
+            width: 150px; 
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 25px; 
+            object-fit: cover;
+            border: none; 
+            background-color: #E6F0E7; 
+        }
+        
+        .member-card h3 {
+            margin-bottom: 8px; 
+            font-size: 24px; 
+            font-weight: 600; 
+            color: #3F5E44; 
+        }
+        .member-card p:first-of-type { 
+            font-size: 16px;
+            margin-bottom: 25px; 
+            color: #6F806E; 
+            font-style: normal; 
+            font-weight: 500;
+        }
+        .member-card p:last-of-type { 
+            font-size: 16px;
+            line-height: 1.6;
+            color: #4A5C6C; 
+            max-width: 80%; 
+            margin: 0 auto; 
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #FFFFFF; 
+            color: #6F806E; 
+            border: 1px solid #DCE3DA; 
+            font-size: 28px; 
+            width: 55px; 
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 50;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08); 
+            transition: all 200ms ease-out;
+            
+        }
+        .nav-btn .ri-arrow-left-s-line, .nav-btn .ri-arrow-right-s-line {
+            font-size: 28px;
+        }
+        .nav-btn:hover {
+            background: #EDF3ED;
+            color: #3F5E44;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        .nav-btn:focus {
+            outline: 2px solid #6F806E;
+            outline-offset: 3px;
+        }
+
+        .nav-left {
+            left: calc(50% - 300px); 
+        }
+        .nav-right {
+            right: calc(50% - 300px); 
+        }
+
+        .dots {
+            display:flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 35px; 
+            user-select: none;
+        }
+        .dot {
+            width: 12px; 
+            height: 12px;
+            border-radius: 50%;
+            background: #DCE3DA; 
+            cursor: pointer;
+            transition: transform 200ms, background 200ms;
+        }
+        .dot.active {
+            transform: scale(1.1);
+            background: #3F5E44; 
+        }
+
+        .slide.far { 
+            opacity: 0; 
+            pointer-events: none; 
+        } 
+
+        @media (max-width: 1000px) {
+            .carousel-wrapper { max-width: 650px; }
+            .carousel { height: 420px; }
+            .slide { width: 380px; }
+            .member-card { height: 350px; padding: 25px; }
+            .member-card img { width: 120px; height: 120px; margin-bottom: 20px; }
+            .member-card h3 { font-size: 22px; }
+            .member-card p:first-of-type { font-size: 15px; margin-bottom: 20px; }
+            .member-card p:last-of-type { font-size: 15px; }
+            .nav-btn { font-size: 24px; width: 50px; height: 50px; }
+            .nav-left { left: calc(50% - 230px); }
+            .nav-right { right: calc(50% - 230px); }
+            .dots { margin-top: 30px; }
+        }
+        @media (max-width: 700px) {
+            .carousel-wrapper { max-width: 100%; padding: 10px; }
+            .carousel { height: 380px; }
+            .slide { width: 320px; }
+            .member-card { height: 300px; padding: 20px; }
+            .member-card img { width: 100px; height: 100px; margin-bottom: 15px; }
+            .member-card h3 { font-size: 20px; }
+            .member-card p:first-of-type { font-size: 14px; margin-bottom: 15px; }
+            .member-card p:last-of-type { font-size: 14px; }
+            .nav-btn { display: none; } 
+            .dots { margin-top: 25px; }
+            .main-content h2 { padding-left: 10px; padding-right: 10px; }
+        }
+        @media (max-width: 420px) {
+            .carousel { height: 320px; }
+            .slide { width: 280px; }
+            .member-card { height: 260px; padding: 15px; }
+            .member-card img { width: 80px; height: 80px; margin-bottom: 10px; }
+            .member-card h3 { font-size: 18px; }
+            .member-card p:first-of-type { font-size: 13px; margin-bottom: 10px; }
+            .member-card p:last-of-type { font-size: 13px; }
+            .dots { margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="Frame_name.png" alt="logo">
+        </div>
+
+        <div class="menu-title">Home</div>
+        <a href="dashboard.html" class="menu-item nav-link"><i class="ri-dashboard-line"></i> Dashboard</a>
+        <a href="timer.html" class="menu-item nav-link"><i class="ri-timer-line"></i> Study Timer</a>
+        <a href="analytics.html" class="menu-item nav-link"><i class="ri-bar-chart-line"></i> Analytics</a>
+        <a href="taskmanager.html" class="menu-item nav-link"><i class="ri-task-line"></i> To-Do List</a>
+        <div class="menu-item" onclick="location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</div>
+
+        <div class="menu-title">Team</div>
+        <div class="menu-item active" onclick="location.href='team.html'"><i class="ri-team-line"></i> Members</div>
+        <div class="menu-item" onclick="location.href='aboutwebsite.html'"><i class="ri-information-line"></i> About this website</div>
+    </div>
+
+    <div class="main-content">
+        <h2>Team</h2>
+
+        <div class="carousel-wrapper" aria-roledescription="carousel">
+            <div class="carousel" id="carousel">
+                <div class="slide">
+                    <div class="member-card">
+                        <img src="POUL.png" alt="Aranas Poul">
+                        <h3>Aranas, Poul Bhenjamin G.</h3>
+                        <p>Documentation & Presentation Specialist</p>
+                        <p>Organizes project documentation and prepares clear, professional presentations.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="member-card">
+                        <img src="dereck.png" alt="Dimaano, Dereck">
+                        <h3>Dimaano, Dereck Vincent B.</h3>
+                        <p>Frontend Developer</p>
+                        <p>Builds the user interface, ensuring the website looks great and functions smoothly.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="member-card">
+                        <img src="Denise.png" alt="Jumig, Denise">
+                        <h3>Jumig, Denise Hazelyn L.</h3>
+                        <p>UI/UX Designer & Content Creator</p>
+                        <p>Designs user-friendly layouts and creates visuals and content.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="member-card">
+                        <img src="MAGBANUA.png" alt="Magbanua, Eicer">
+                        <h3>Magbanua, Eicer Enolmar A.</h3>
+                        <p>Back-End Developer</p>
+                        <p>Handles server logic, database systems, and backend functionality.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="member-card">
+                        <img src="RODRIGUEZZ.png" alt="Rodrigues, Eeza">
+                        <h3>Rodrigues, Eeza Mae A.</h3>
+                        <p>Project Manager / Lead Dev</p>
+                        <p>Oversees the project, assigns tasks, and leads development of core features.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="nav-btn nav-left" aria-label="Previous slide"><i class="ri-arrow-left-s-line"></i></button>
+            <button class="nav-btn nav-right" aria-label="Next slide"><i class="ri-arrow-right-s-line"></i></button>
+
+            <div class="dots" role="tablist" aria-label="Slide dots"></div>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        const carouselEl = document.getElementById('carousel');
+        const slides = Array.from(carouselEl.querySelectorAll('.slide'));
+        const prevBtn = document.querySelector('.nav-left');
+        const nextBtn = document.querySelector('.nav-right');
+        const dotsContainer = document.querySelector('.dots');
+
+        const settings = {
+            autoplay: true,
+            autoplayInterval: 3000,
+            rotationY: 25,      
+            spacing: 0,         
+            scaleCenter: 1.0,   
+            scaleSide: 0.9,     
+            maxVisible: 1       
+        };
+
+        let index = 0; 
+        const n = slides.length;
+        let autoplayTimer = null;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragDelta = 0;
+        let lastInteractionTime = 0;
+
+        slides.forEach((_, i) => {
+            const d = document.createElement('button');
+            d.className = 'dot';
+            d.setAttribute('aria-label', `Go to slide ${i+1}`);
+            d.addEventListener('click', () => { goTo(i); resetAutoplay(); });
+            dotsContainer.appendChild(d);
+        });
+        const dots = Array.from(dotsContainer.children);
+
+        function circularDistance(i, center) {
+            let diff = i - center;
+            // normalize to -n/2 .. n/2
+            if (diff > n/2) diff -= n;
+            if (diff < -n/2) diff += n;
+            return diff;
+        }
+
+        function updateTransforms(animate = true) {
+            slides.forEach((slide, i) => {
+                const d = circularDistance(i, index);
+                const absd = Math.abs(d);
+
+                let tx = 0;
+                let rotY = 0;
+                let scl = 1;
+                let z = 100; 
+                let opacity = 1;
+
+                if (d === 0) { 
+                    scl = settings.scaleCenter;
+                    z = 100;
+                    opacity = 1;
+                    tx = 0; 
+                } else if (d === 1) { 
+                    tx = (slide.offsetWidth / 2) + 200; 
+                    rotY = 10; 
+                    scl = settings.scaleSide;
+                    z = 90;
+                    opacity = 0; 
+                    slide.classList.add('far');
+                } else if (d === -1) { 
+                    tx = -(slide.offsetWidth / 2) - 200; 
+                    rotY = -10; 
+                    scl = settings.scaleSide;
+                    z = 90;
+                    opacity = 0;
+                    slide.classList.add('far');
+                } else { 
+                    opacity = 0; 
+                    z = 0;
+                    slide.classList.add('far');
+                    tx = (Math.sign(d) * (slide.offsetWidth / 2 + 500)); 
+                }
+
+                slide.style.zIndex = z;
+                slide.classList.toggle('far', opacity === 0);
+                slide.style.opacity = opacity;
+                slide.style.pointerEvents = opacity === 0 ? 'none' : 'auto'; 
+
+                if (!animate) slide.style.transition = 'none';
+                else slide.style.transition = '';
+
+                slide.style.transform = `translate(-50%, -50%) translate3d(${tx}px, 0, ${-Math.abs(d) * 80}px) rotateY(${rotY}deg) scale(${scl})`;
+            });
+
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        }
+
+        function goTo(targetIndex) {
+            index = ((targetIndex % n) + n) % n;
+            updateTransforms(true);
+        }
+
+        function next() { goTo(index + 1); }
+        function prev() { goTo(index - 1); }
+
+        function startAutoplay() {
+            if (!settings.autoplay) return;
+            stopAutoplay();
+            autoplayTimer = setInterval(() => {
+                const idle = Date.now() - lastInteractionTime;
+                if (!isDragging && idle > 400) next();
+            }, settings.autoplayInterval);
+        }
+        function stopAutoplay() { if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; } }
+        function resetAutoplay() { lastInteractionTime = Date.now(); stopAutoplay(); startAutoplay(); }
+
+        function onPointerDown(e) {
+            if (e.target.closest('.nav-btn, .dot')) return;
+
+            isDragging = true;
+            dragStartX = (e.touches ? e.touches[0].clientX : e.clientX);
+            dragDelta = 0;
+            carouselEl.classList.add('dragging');
+            lastInteractionTime = Date.now();
+        }
+        function onPointerMove(e) {
+            if (!isDragging) return;
+            const currentX = (e.touches ? e.touches[0].clientX : e.clientX);
+            dragDelta = currentX - dragStartX;
+
+            slides.forEach((slide, i) => {
+                if (circularDistance(i, index) === 0) {
+                    slide.style.transition = 'none';
+                    slide.style.transform = `translate(calc(-50% + ${dragDelta}px), -50%) scale(${settings.scaleCenter})`;
+                }
+            });
+            lastInteractionTime = Date.now();
+        }
+        function onPointerUp(e) {
+            if (!isDragging) return;
+            isDragging = false;
+            carouselEl.classList.remove('dragging');
+
+            const threshold = 60;
+            if (dragDelta > threshold) {
+                prev();
+            } else if (dragDelta < -threshold) {
+                next();
+            } else {
+                updateTransforms(true); 
+            }
+
+            dragDelta = 0;
+            resetAutoplay();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') { prev(); resetAutoplay(); }
+            if (e.key === 'ArrowRight') { next(); resetAutoplay(); }
+        });
+
+        carouselEl.addEventListener('wheel', (e) => {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                if (e.deltaX > 0) next(); else prev();
+                resetAutoplay();
+                e.preventDefault(); 
+            }
+        }, { passive: false }); 
+
+        carouselEl.addEventListener('touchstart', onPointerDown, { passive: true });
+        carouselEl.addEventListener('touchmove', onPointerMove, { passive: true });
+        carouselEl.addEventListener('touchend', onPointerUp);
+        carouselEl.addEventListener('mousedown', onPointerDown);
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('mouseup', onPointerUp);
+
+        nextBtn.addEventListener('click', () => { next(); resetAutoplay(); });
+        prevBtn.addEventListener('click', () => { prev(); resetAutoplay(); });
+
+        carouselEl.addEventListener('mouseenter', () => { lastInteractionTime = Date.now(); stopAutoplay(); });
+        carouselEl.addEventListener('mouseleave', () => { lastInteractionTime = Date.now(); startAutoplay(); });
+
+        window.addEventListener('resize', () => { updateTransforms(false); });
+
+        updateTransforms(false);
+        startAutoplay();
+    })();
+    </script>
+</body>
+</html>

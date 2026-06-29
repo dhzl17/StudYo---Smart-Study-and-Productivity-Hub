@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudYo Task Manager</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+<style>
+/* (YOUR CSS – unchanged) */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Inter",sans-serif;}
+body{display:flex;background:#f5f8f4;overflow-x:hidden;}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{0%{opacity:0;}100%{opacity:1;}}
+.sidebar{width:250px;background:#f1f4ec;padding:25px;height:100vh;border-right:1px solid #d3d9d0;transition:.3s ease;}
+.logo{display:flex;align-items:center;height:36px;gap:10px;font-size:22px;font-weight:700;color:#2e4031;margin-bottom:30px;}
+.logo img{height:36px;width:auto;margin:0;}
+.menu-title{margin:20px 0 8px;font-size:13px;letter-spacing:1px;color:#647462;text-transform:uppercase;}
+.menu-item{padding:12px 14px;border-radius:10px;margin-bottom:8px;display:flex;gap:12px;align-items:center;cursor:pointer;transition:.25s ease;font-size:15px;color:#2e4031;text-decoration:none;}
+.menu-item:hover,.menu-item.active{background:#dce7d8;transform:translateX(4px);}
+.main{flex:1;padding:35px;background:#fafdf7;min-height:100vh;animation:fadeUp .7s ease forwards;}
+h1{color:#2f4a32;font-size:32px;margin-bottom:25px;}
+.task-box{background:white;padding:28px;border-radius:16px;width:85%;margin:auto;box-shadow:0 5px 14px rgba(0,0,0,.12);animation:fadeUp .8s ease forwards;}
+.task-box h2{margin-bottom:18px;font-size:22px;color:#2f4a32;}
+.task-inputs{display:grid;grid-template-columns:1fr 160px 140px 120px;gap:12px;margin-bottom:18px;}
+.task-inputs input,.task-inputs select{padding:12px;border-radius:8px;border:1px solid #cfd8ca;font-size:14px;transition:.25s;}
+.task-inputs input:focus,.task-inputs select:focus{border-color:#8fb598;box-shadow:0 0 0 3px rgba(143,181,152,.25);}
+.add-btn{background:#a5bf99;border:none;color:white;padding:12px;border-radius:8px;cursor:pointer;font-weight:600;transition:.25s;}
+.add-btn:hover{transform:translateY(-2px);}
+.filter-box{display:flex;gap:12px;margin-bottom:20px;}
+.filter-box input{flex:1;padding:12px;border-radius:8px;border:1px solid #cfd8ca;}
+.clear-btn{background:#d9dfd4;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;font-weight:600;transition:.25s;color:#3F5E44;}
+.clear-btn:hover{background:#c7d4c1;}
+.task-item{background:#f6f8f4;padding:18px;border-radius:12px;border:1px solid #dfe7d9;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;transition:.25s;animation:fadeUp .9s ease forwards;}
+.task-item:hover{transform:translateY(-3px);}
+.task-title{font-weight:600;font-size:17px;color:#2f4a32;}
+.task-meta{font-size:14px;color:#6b7b66;}
+.task-buttons button{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;margin-left:6px;font-weight:600;transition:.25s;}
+.done-btn{background:#e4eedc;color:#3F5E44;}
+.done-btn:hover{background:#d1e4c9;transform:translateY(-2px);}
+.delete-btn{background:#f4c5c5;color:#8b2e2e;}
+.delete-btn:hover{background:#eca9a9;transform:translateY(-2px);}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <img src="Frame_name.png" alt="logo">
+    </div>
+
+    <div class="menu-title">Home</div>
+    <a href="dashboard.html" class="menu-item"><i class="ri-dashboard-line"></i> Dashboard</a>
+    <a href="timer.html" class="menu-item"><i class="ri-timer-line"></i> Study Timer</a>
+    <a href="analytics.html" class="menu-item"><i class="ri-bar-chart-line"></i> Analytics</a>
+    <a href="taskmanager.html" class="menu-item active"><i class="ri-task-line"></i> To-Do List</a>
+    <div class="menu-item" onclick="location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</div>
+
+    <div class="menu-title">Team</div>
+    <a href="team.html" class="menu-item"><i class="ri-team-line"></i> Members</a>
+    <a href="aboutwebsite.html" class="menu-item"><i class="ri-information-line"></i> About this website</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <h1>To-Do List</h1>
+
+    <div class="task-box">
+        <h2>To Do List</h2>
+
+        <div class="task-inputs">
+            <input id="taskTitle" type="text" placeholder="Task title (e.g. Quiz 1: IT-111)">
+            <input id="taskDate" type="date">
+            <select id="taskPriority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+            <button class="add-btn" id="addTaskBtn">Add Task</button>
+        </div>
+
+        <div class="filter-box">
+            <input id="filterInput" type="text" placeholder="Filter by priority or text">
+            <button class="clear-btn" id="clearAllBtn">Clear All</button>
+        </div>
+
+        <div id="taskList"></div>
+    </div>
+</div>
+
+<script>
+/* === FUNCTIONALITY === */
+
+const titleInput = document.getElementById("taskTitle");
+const dateInput = document.getElementById("taskDate");
+const prioritySelect = document.getElementById("taskPriority");
+const addBtn = document.getElementById("addTaskBtn");
+const filterInput = document.getElementById("filterInput");
+const clearBtn = document.getElementById("clearAllBtn");
+const taskList = document.getElementById("taskList");
+
+function createTask(id, title, date, priority) {
+    const item = document.createElement("div");
+    item.classList.add("task-item");
+    item.dataset.taskId = id; // Store the database ID
+
+    item.innerHTML = `
+        <div class="task-left">
+            <div class="task-title">${title}</div>
+            <div class="task-meta">Due: ${date || "—"} • ${priority}</div>
+        </div>
+        <div class="task-buttons">
+            <button class="done-btn">Done</button>
+            <button class="delete-btn">Delete</button>
+        </div>
+    `;
+
+    // Delete button
+    item.querySelector(".delete-btn").addEventListener("click", () => {
+        fetch('api.php?action=delete_task', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ task_id: id })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                item.remove();
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => console.error('Error deleting task:', error));
+    });
+
+    // Done button
+    item.querySelector(".done-btn").addEventListener("click", () => {
+        const isDone = !item.classList.contains('completed');
+        
+        fetch('api.php?action=update_task_status', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ task_id: id, is_done: isDone })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                item.classList.toggle("completed");
+                item.style.opacity = isDone ? "0.5" : "1";
+                item.style.textDecoration = isDone ? "line-through" : "none";
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => console.error('Error updating task:', error));
+    });
+
+    return item;
+}
+
+addBtn.addEventListener("click", () => {
+    const title = titleInput.value.trim();
+    const date = dateInput.value;
+    const priority = prioritySelect.value;
+
+    if (!title) {
+        alert("Please enter a task title.");
+        return;
+    }
+    
+    const taskData = {
+        title: title,
+        due_date: date || null,
+        priority: priority 
+    };
+
+    // --- API Call to create task ---
+    fetch('api.php?action=create_task', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(taskData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Add task to UI only after successful DB insertion
+            const newTask = createTask(data.task_id, title, date, priority);
+            taskList.appendChild(newTask);
+
+            // Clear inputs
+            titleInput.value = "";
+            dateInput.value = "";
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error creating task:', error);
+        alert('An unexpected error occurred. Please try again.');
+    });
+});
+
+filterInput.addEventListener("keyup", () => {
+    const filter = filterInput.value.toLowerCase();
+
+    document.querySelectorAll(".task-item").forEach(item => {
+        const text = item.innerText.toLowerCase();
+        item.style.display = text.includes(filter) ? "flex" : "none";
+    });
+});
+
+clearBtn.addEventListener("click", () => {
+    // TODO: Add confirmation before clearing all from DB
+    taskList.innerHTML = "";
+});
+
+// --- Load existing tasks on page load ---
+document.addEventListener('DOMContentLoaded', () => {
+    fetch('api.php?action=get_tasks')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                taskList.innerHTML = ""; // Clear list before loading
+                data.tasks.forEach(task => {
+                    const taskElement = createTask(task.task_id, task.title, task.due_date, 'Medium'); // Priority not in DB, default
+                    if (task.is_done) {
+                        taskElement.classList.add("completed");
+                        taskElement.style.opacity = "0.5";
+                        taskElement.style.textDecoration = "line-through";
+                    }
+                    taskList.appendChild(taskElement);
+                });
+            } else {
+                alert('Could not load tasks.');
+            }
+        })
+        .catch(error => console.error('Error loading tasks:', error));
+});
+</script>
+
+</body>
+</html>

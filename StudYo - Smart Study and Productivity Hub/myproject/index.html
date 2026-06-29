@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudYo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #f5f8f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .splash-logo-container {
+            text-align: center;
+            opacity: 0; 
+            transform: scale(0.9); 
+            animation: fadeInScale 5s forwards ease-out; 
+        }
+
+        .splash-logo-container img {
+            max-width: 85%;
+            height: auto; 
+            display: block; 
+        }
+
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-logo-container">
+                <img src="Frame_name.png" alt="StudYo Logo">    </div>
+
+    <script>
+        const redirectDelay = 3000; 
+        
+        setTimeout(() => {
+            window.location.href = "login.html"; 
+        }, redirectDelay);
+    </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudYo - About</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f6f7f4;
+            color: #2e4031;
+            overflow-x: hidden;
+        }
+
+        /* ============================
+           ANIMATIONS
+        ============================ */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            0% { opacity: 0; transform: translateX(-30px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ============================
+           SIDEBAR
+        ============================ */
+.sidebar {
+    width: 250px;
+    background: #f1f4ec;
+    padding: 25px;
+    height: 100vh;
+    border-right: 1px solid #d3d9d0;
+    transition: 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e4031;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    height: 36px;
+    width: auto;
+    margin: 0;
+}
+
+.menu-title {
+    margin: 20px 0 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #647462;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 15px;
+    color: #2e4031;
+    text-decoration: none; 
+}
+
+.menu-item:hover,
+.menu-item.active { 
+    background: #dce7d8;
+    transform: translateX(4px);
+}
+
+
+        /* ============================
+           MAIN CONTENT
+        ============================ */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            animation: fadeUp 0.6s ease forwards;
+            min-width: 0;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #2e4031;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #647462;
+            margin-bottom: 35px;
+            animation: slideInLeft 0.7s ease forwards;
+        }
+
+        /* ============================
+           CARDS GRID
+        ============================ */
+        .cards-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .content-card {
+            background: linear-gradient(135deg, #a5bf99 0%, #8fb598 100%);
+            padding: 28px;
+            border-radius: 14px;
+            color: white;
+            line-height: 1.7;
+            box-shadow: 0 8px 24px rgba(31,46,32,0.12);
+            transition: 0.3s ease;
+            animation: fadeUp 0.7s ease forwards;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .content-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(31,46,32,0.18);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .content-card p {
+            font-size: 14px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        /* ============================
+           FEATURES SECTION
+        ============================ */
+        .features-section {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            border: 1px solid #e6efe1;
+            box-shadow: 0 4px 12px rgba(31,46,32,0.06);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .features-section h2 {
+            font-size: 24px;
+            margin-bottom: 24px;
+            color: #2e4031;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            background: #f6f8f4;
+            border-radius: 10px;
+            transition: 0.25s ease;
+            border: 1px solid #eef5ea;
+        }
+
+        .feature-item:hover {
+            background: #eff3eb;
+            transform: translateX(4px);
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            color: #8fb598;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-text h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #2e4031;
+        }
+
+        .feature-text p {
+            font-size: 12px;
+            color: #647462;
+        }
+
+        /* ============================
+           RESPONSIVE
+        ============================ */
+        @media (max-width: 1024px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                border-right: none;
+                border-bottom: 1px solid #d3d9d0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+                padding: 16px;
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+
+            .menu-title {
+                width: 100%;
+                text-align: center;
+            }
+
+            .menu-item {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .main-content {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .content-card {
+                padding: 20px;
+            }
+
+            .features-section {
+                padding: 20px;
+            }
+
+            .feature-item {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="Frame_name.png" alt="logo">
+        </div>
+
+        <div class="menu-title">Home</div>
+        <a href="dashboard.html" class="menu-item nav-link"><i class="ri-dashboard-line"></i> Dashboard</a>
+        <a href="timer.html" class="menu-item nav-link"><i class="ri-timer-line"></i> Study Timer</a>
+        <a href="analytics.html" class="menu-item nav-link"><i class="ri-bar-chart-line"></i> Analytics</a>
+        <a href="taskmanager.html" class="menu-item nav-link"><i class="ri-task-line"></i> To-Do List</a>
+        <div class="menu-item" onclick="location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</div>
+
+        <div class="menu-title">Team</div>
+        <div class="menu-item" onclick="location.href='team.html'"><i class="ri-team-line"></i> Members</div>
+        <div class="menu-item active" onclick="location.href='aboutwebsite.html'"><i class="ri-information-line"></i> About this website</div>
+    </div>
+
+    <div class="main-content">
+        <h1>About StudYo</h1>
+        <p class="subtitle">Your personal study companion for productivity & success</p>
+
+        <div class="cards-container">
+            <div class="content-card">
+                <div class="card-icon">📚</div>
+                <h3>What is StudYo?</h3>
+                <p>StudYo is a smart study and productivity hub designed to help students stay organized, manage deadlines, and track their academic progress in one unified platform. It combines tools like a study timer, task manager, analytics dashboard, and quick-access planner to support efficient and focused learning.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>The project aims to improve study habits and enhance productivity through accessible tools and clear progress tracking, all within a simple and intuitive system. We believe every student deserves support in achieving their academic goals.</p>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-timer-line"></i></div>
+                    <div class="feature-text">
+                        <h4>Study Timer</h4>
+                        <p>Pomodoro-style focus sessions</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-task-line"></i></div>
+                    <div class="feature-text">
+                        <h4>Task Manager</h4>
+                        <p>Organize & track assignments</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-bar-chart-line"></i></div>
+                    <div class="feature-text">
+                        <h4>Analytics</h4>
+                        <p>Track progress & insights</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="ri-dashboard-line"></i></div>
+                    <div class="feature-text">
+                        <h4>Dashboard</h4>
+                        <p>All-in-one overview</p>
+                    </div>
+                </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

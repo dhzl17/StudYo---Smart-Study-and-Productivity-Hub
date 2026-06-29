@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudYo Analytics</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Chart.js for graphs -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* YOUR ORIGINAL CSS (unchanged for layout) */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Inter",sans-serif;}
+body{
+display:flex;
+background:#f8f9f5;
+color:#2e402e;
+overflow-x:hidden;}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+/* ============================
+    DARK MODE OR LIGHT 
+============================ */
+/* ============================
+    SIDEBAR 
+============================ */
+.sidebar {
+    width: 250px;
+    background: #f1f4ec;
+    padding: 25px;
+    height: 100vh;
+    border-right: 1px solid #d3d9d0;
+    transition: 0.3s ease;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e4031;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    height: 36px;
+    width: auto;
+    margin: 0;
+}
+
+.menu-title {
+    margin: 20px 0 8px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #647462;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.25s ease;
+    font-size: 15px;
+    color: #2e4031;
+    text-decoration: none; 
+}
+
+.menu-item:hover,
+.menu-item.active { 
+    background: #dce7d8;
+    transform: translateX(4px);
+}
+.main{
+    flex:1;
+    padding:35px;
+    animation:fadeUp .6s ease forwards;
+}
+h1{
+    font-size:32px;
+    margin-bottom:25px;
+    color:#233722;
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:25px;}
+.card{background:#f1f3ee;border:1px solid #cdd7c7;border-radius:14px;padding:22px;box-shadow:0 4px 10px rgba(0,0,0,0.06);}
+.card h2{font-size:19px;margin-bottom:15px;color:#2c402c;}
+.summary-boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.summary-box{background:#b4c8a9;color:white;border-radius:12px;padding:20px;text-align:center;}
+.summary-value{font-size:20px;font-weight:700;}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr;}}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo"><img src="Frame_name.png" alt="logo"></div>
+    <div class="menu-title">Home</div>
+    <a href="dashboard.html" class="menu-item"><i class="ri-dashboard-line"></i> Dashboard</a>
+    <a href="timer.html" class="menu-item"><i class="ri-timer-line"></i> Study Timer</a>
+    <a href="analytics.html" class="menu-item active"><i class="ri-bar-chart-line"></i> Analytics</a>
+    <a href="taskmanager.html" class="menu-item"><i class="ri-task-line"></i> To-Do List</a>
+    <div class="menu-item" onclick="location.href='settings.html'"><i class="ri-settings-3-line"></i> Settings</div>
+
+    <div class="menu-title">Team</div>
+    <div class="menu-item" onclick="location.href='team.html'"><i class="ri-team-line"></i> Members</div>
+    <div class="menu-item" onclick="location.href='aboutwebsite.html'"><i class="ri-information-line"></i> About this website</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1>Analytics</h1>
+
+    <div class="grid-2">
+
+        <!-- DAILY STUDY HOURS -->
+        <div class="card">
+            <h2>Daily Study Hours</h2>
+            <div class="chart-container" style="position: relative; height: 230px;">
+                <canvas id="studyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="card">
+            <h2>Summary Insights</h2>
+
+            <div class="summary-boxes">
+
+                <div class="summary-box">
+                    <div id="bestStreak" class="summary-value">0 days</div>
+                    <div class="summary-label">Best Streak</div>
+                </div>
+
+                <div class="summary-box">
+                    <div id="totalSessions" class="summary-value">0</div>
+                    <div class="summary-label">Total Sessions</div>
+                </div>
+
+                <div class="summary-box">
+                    <div id="focusTime" class="summary-value">0 min</div>
+                    <div class="summary-label">Focus Time</div>
+                </div>
+
+                <div class="summary-box">
+                    <div id="activeDays" class="summary-value">0</div>
+                    <div class="summary-label">Active Days</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TASK COMPLETION DONUT -->
+        <div class="card">
+            <h2>Task Completion Rate</h2>
+            <div class="chart-container" style="position: relative; height: 180px;">
+                <canvas id="taskDonut"></canvas>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('api.php?action=get_analytics_data', { credentials: 'include' })
+        .then(response => response.json())
+        .then(apiResponse => {
+            if (apiResponse.success) {
+                const data = apiResponse.data;
+                updateSummaryBoxes(data);
+                renderStudyChart(data.daily_study_chart);
+                renderTaskDonut(data.task_stats);
+            } else {
+                console.error("Failed to load analytics data:", apiResponse.message);
+            }
+        })
+        .catch(error => console.error("Error fetching analytics:", error));
+});
+
+function updateSummaryBoxes(data) {
+    document.getElementById("bestStreak").innerText = `${data.best_streak} days`;
+    document.getElementById("totalSessions").innerText = data.total_sessions;
+    document.getElementById("focusTime").innerText = `${data.total_focus_minutes} min`;
+    document.getElementById("activeDays").innerText = data.total_active_days;
+}
+
+function renderStudyChart(chartData) {
+    // Using replace(/-/g, '/') is a common trick to avoid timezone-related off-by-one errors
+    const chartLabels = chartData.map(d => new Date(d.date.replace(/-/g, '/')).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+    const chartValues = chartData.map(d => d.hours);
+
+    new Chart(document.getElementById("studyChart"), {
+        type: "line",
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: "Hours Studied",
+                data: chartValues,
+                borderColor: '#6b8d66',
+                backgroundColor: 'rgba(165, 191, 153, 0.2)',
+                borderWidth: 3,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+
+function renderTaskDonut(taskData) {
+    const completed = taskData.completed;
+    const total = taskData.total;
+    const remaining = total - completed;
+
+    new Chart(document.getElementById("taskDonut"), {
+        type: "doughnut",
+        data: {
+            labels: ["Completed", "Remaining"],
+            datasets: [{
+                data: [completed, remaining],
+                backgroundColor: ['#8fb598', '#dce7d8'],
+                borderColor: ['#8fb598', '#dce7d8'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                }
+            }
+        }
+    });
+}
+</script>
+<!--JS FOR TEH DARK-->
+
+
+
+</body>
+</html>
